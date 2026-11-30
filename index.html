@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prima lezione – da dove partiamo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: теплый, живой, как урок за столиком на террасе – но с ясной структурой для преподавателя
+   IDEA: страница как плитка майолики с побережья Амальфи – синие изразцы, лимоны, белые стены
+   PICTURE: полоса изразцов во всю ширину с лимонной веткой, свисающей на заголовок
+   COLOUR and TYPE: синий майолики доминирует, лимонный – поддержка, терракотовый – акцент; Playfair Display + Nunito Sans
+   LAYOUT: шапка-баннер, липкая навигация, пять разделов урока карточками, итог с копированием */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1730);--ink:light-dark(#14213d,#edf2fc);--mute:light-dark(#55617a,#a9b6d3);
+--blue:light-dark(#1d4f9a,#8fb3f0);--field:light-dark(#1d4f9a,#102657);--soft:light-dark(#eef3fb,#122449);
+--line:light-dark(#d3ddef,#233a6b);--lemon:#f2c230;--red:light-dark(#c4402a,#ff8f78);--ok:light-dark(#2f7d4a,#7fd49a);--card:light-dark(#ffffff,#0f1f40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);color:var(--blue)}
+h3{font-size:18px;margin:0 0 6px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--field);color:#fff;padding:0}
+.hero svg{display:block;width:100%;height:clamp(150px,22vw,230px)}
+.hero .in{padding:8px max(5vw,16px) clamp(28px,4vw,48px);max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero p{max-width:640px;font-size:17px;opacity:.92;margin:12px 0 0}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.who label{font-size:14px;opacity:.85}
+.who input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:10px 12px;font:16px "Nunito Sans";min-height:44px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,12px);max-width:1100px;margin:0 auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+nav a b{color:var(--red);font-weight:800;margin-right:4px}
+@media(max-width:900px){nav{position:static}}
+.scroll{overflow-x:auto}
+.lead{color:var(--mute);max-width:680px;margin:10px 0 22px}
+.min{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.q{font-family:"Playfair Display",serif;font-size:22px;line-height:1.2;color:var(--ink)}
+.ru{color:var(--mute);font-size:14px}
+.hint{margin-top:8px;padding:8px 12px;background:var(--soft);border-radius:10px;font-size:15px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;font-weight:700}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.primary{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.mark button{padding:6px 12px;font-size:14px}
+.mark button.on[data-v="2"]{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.mark button.on[data-v="1"]{background:var(--lemon);color:#14213d;border-color:var(--lemon)}
+.mark button.on[data-v="0"]{background:var(--red);color:var(--bg);border-color:var(--red)}
+.link{background:none;border:0;color:var(--blue);padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.sub{margin:34px 0 12px;font-size:20px;font-weight:800}
+.art{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.art .w{font-family:"Playfair Display",serif;font-size:22px}
+.art .opts{display:flex;flex-wrap:wrap;gap:6px}
+.art button{min-width:52px;padding:6px 10px}
+.right{background:var(--ok)!important;color:var(--bg)!important;border-color:var(--ok)!important}
+.wrong{background:var(--red)!important;color:var(--bg)!important;border-color:var(--red)!important;opacity:.85}
+.conj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.conj label{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.conj span{display:block;font-size:14px;color:var(--mute)}
+.conj b{font-family:"Playfair Display",serif;font-size:19px}
+input[type=text],textarea{width:100%;font:16px "Nunito Sans";padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}input.bad{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.fix{font-size:14px;color:var(--red);min-height:20px}
+.mc .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ex{margin-top:8px;font-size:15px;color:var(--mute)}
+.text{font-family:"Playfair Display",serif;font-size:clamp(19px,2.2vw,23px);line-height:1.6;max-width:720px;background:var(--soft);border-radius:16px;padding:20px 24px;margin:14px 0}
+.text.hid{filter:blur(7px);user-select:none}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:12px}
+.plan{text-align:left;padding:16px 18px;border-radius:16px;font-weight:400;display:block;width:100%}
+.plan.on{border:2px solid var(--blue);background:var(--soft)}
+.plan strong{display:block;font-size:18px;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--lemon);color:#14213d;border:0;border-radius:999px;padding:6px 12px;min-height:36px;font-weight:700}
+.form{display:grid;gap:14px;max-width:720px}
+.form label>span{display:block;font-weight:700;margin-bottom:6px}
+.radio{display:flex;flex-wrap:wrap;gap:8px}
+.radio button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.res{background:var(--field);color:#fff}
+.res h2{color:var(--lemon)}
+.bars{display:grid;gap:12px;margin:20px 0;max-width:720px}
+.bar{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 64px;gap:12px;align-items:center}
+.track{height:14px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.fill{height:100%;background:var(--lemon);border-radius:999px;transition:width .5s ease}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.res .primary{background:var(--lemon);color:#14213d;border-color:var(--lemon)}
+.res pre{white-space:pre-wrap;background:rgba(0,0,0,.2);border-radius:12px;padding:14px;font-size:14px;max-width:720px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.lvl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.lvl header{background:var(--soft);padding:14px 16px;border-bottom:3px solid var(--blue)}
+.lvl:nth-child(2) header{border-color:var(--lemon)}.lvl:nth-child(3) header{border-color:var(--red)}.lvl:nth-child(4) header{border-color:var(--ok)}
+.lvl .tag{font-family:"Playfair Display",serif;font-size:30px;font-weight:800;color:var(--blue);line-height:1}
+.lvl .when{font-size:14px;color:var(--mute)}
+.lvl .cnt{float:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:6px}
+.lvl .pbar{height:6px;background:var(--line);border-radius:999px;margin-top:10px;overflow:hidden}.lvl .pbar i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.lvl ul{list-style:none;margin:0;padding:8px 10px 12px}
+.lvl li label{display:flex;gap:10px;align-items:flex-start;padding:7px 6px;border-radius:8px;cursor:pointer;min-height:40px}
+.lvl li label:hover{background:var(--soft)}
+.lvl input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.lvl input:checked+span{text-decoration:line-through;color:var(--mute)}
+.lvl .gr{font-size:12px;font-weight:800;color:var(--mute);padding:10px 6px 2px;text-transform:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.cols .lvl ol{margin:0;padding:8px 10px 12px 34px}
+.cols .lvl ol li{padding-left:2px}
+.cols .lvl ol li::marker{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.cols .u{color:var(--mute);font-size:13px;white-space:nowrap}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:600px){.art{grid-template-columns:1fr}.bar{grid-template-columns:1fr 56px}.bar .track{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Изразцы майолики и лимонная ветка">
+    <defs>
+      <pattern id="tile" width="76" height="76" patternUnits="userSpaceOnUse">
+        <rect width="76" height="76" fill="#f7f9fd"/>
+        <g fill="#1d4f9a"><circle cx="0" cy="0" r="22"/><circle cx="76" cy="0" r="22"/><circle cx="0" cy="76" r="22"/><circle cx="76" cy="76" r="22"/></g>
+        <g fill="#f7f9fd"><circle cx="0" cy="0" r="12"/><circle cx="76" cy="0" r="12"/><circle cx="0" cy="76" r="12"/><circle cx="76" cy="76" r="12"/></g>
+        <path d="M38 14 L45 31 L62 38 L45 45 L38 62 L31 45 L14 38 L31 31Z" fill="#f2c230"/>
+        <circle cx="38" cy="38" r="6" fill="#c4402a"/>
+        <rect width="76" height="76" fill="none" stroke="#c9d6ec" stroke-width="1.5"/>
+      </pattern>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#1d4f9a" stop-opacity="0"/><stop offset="1" stop-color="#1d4f9a" stop-opacity=".95"/></linearGradient>
+      <radialGradient id="lem" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f6cf3a"/><stop offset="1" stop-color="#d99e12"/></radialGradient>
+      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fb35a"/><stop offset="1" stop-color="#2d6b35"/></linearGradient>
+      <g id="lf"><ellipse rx="34" ry="12" fill="url(#leaf)"/><path d="M-32 0 H32" stroke="#bfe3a8" stroke-width="1.5" opacity=".7"/></g>
+      <g id="lm"><ellipse cx="3" cy="6" rx="30" ry="22" fill="#000" opacity=".18"/><ellipse rx="30" ry="22" fill="url(#lem)"/><ellipse cx="29" cy="0" rx="6" ry="4" fill="#d99e12"/></g>
+    </defs>
+    <rect width="1200" height="230" fill="url(#tile)"/>
+    <rect width="1200" height="230" fill="url(#shade)"/>
+    <g transform="translate(860 0)">
+      <path d="M-40 -10 C 40 40, 110 60, 330 30" stroke="#5a3b1e" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <use href="#lf" transform="translate(30 40) rotate(35)"/>
+      <use href="#lf" transform="translate(95 64) rotate(-20)"/>
+      <use href="#lf" transform="translate(190 58) rotate(28)"/>
+      <use href="#lf" transform="translate(255 48) rotate(-32)"/>
+      <use href="#lf" transform="translate(140 40) rotate(-60)"/>
+      <use href="#lm" transform="translate(70 104) rotate(70)"/>
+      <use href="#lm" transform="translate(160 118) rotate(95)"/>
+      <use href="#lm" transform="translate(232 98) rotate(80)"/>
+    </g>
+  </svg>
+  <div class="in">
+    <h1>Prima lezione: da dove partiamo?</h1>
+    <p>Первое занятие – смотрим, что осталось после курса A1, проверяем, что уже есть сверху, и вместе ставим цель на весну.</p>
+    <div class="who">
+      <label>Студентка<br><input id="student" type="text" placeholder="Имя" aria-label="Имя студентки"></label>
+      <label>Дата<br><input id="date" type="text" aria-label="Дата урока"></label>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Разделы урока"><div class="scroll">
+  <a href="#parliamo"><b>1</b>Parliamo</a><a href="#grammatica"><b>2</b>Grammatica</a><a href="#oltre"><b>3</b>Un passo avanti</a><a href="#leggiamo"><b>4</b>Ascoltiamo e leggiamo</a><a href="#obiettivi"><b>5</b>Obiettivi</a><a href="#risultati"><b>✓</b>Risultati</a><a href="#percorso"><b>→</b>Percorso</a><a href="#elenco"><b>≡</b>Elenco</a>
+</div></nav>
+
+<main>
+<section class="band" id="parliamo"><div class="wrap">
+  <h2>Parliamo! Разговор по темам курса</h2>
+  <p class="lead">Около 15 минут. Задавай вопросы вслух, подсказку открывай только если студентка застряла. После ответа отметь, как получилось – это попадет в итог.</p>
+  <div class="grid" id="speak"></div>
+</div></section>
+
+<section class="band" id="grammatica" style="background:var(--soft)"><div class="wrap">
+  <h2>Grammatica lampo</h2>
+  <p class="lead">Около 10 минут. Быстрая проверка того, что было в курсе: артикли, спряжения, устный перевод.</p>
+  <div class="sub">Определенный артикль – выбери</div>
+  <div id="arts"></div>
+  <div class="sub">Спряжение – впиши форму</div>
+  <div class="conj" id="conj"></div>
+  <div class="row"><button class="primary" id="checkConj">Проверить</button><button id="showConj">Показать ответы</button></div>
+  <div class="sub">Переведи устно</div>
+  <div class="grid" id="trans"></div>
+</div></section>
+
+<section class="band" id="oltre"><div class="wrap">
+  <h2>Un passo avanti: что уже есть сверху курса</h2>
+  <p class="lead">Около 10 минут. Этого в курсе не было: passato prossimo, возвратные глаголы, слитные предлоги, c'è / ci sono. Ошибки здесь нормальны – это карта того, с чего начинать.</p>
+  <div class="grid" id="mc"></div>
+</div></section>
+
+<section class="band" id="leggiamo" style="background:var(--soft)"><div class="wrap">
+  <h2>Ascoltiamo e leggiamo</h2>
+  <p class="lead">Около 10 минут. Сначала слушаем с закрытым текстом, отвечаем vero / falso, потом открываем и читаем вслух.</p>
+  <div class="row"><button class="primary" id="listen">▶ Ascolta</button><button id="reveal">Открыть текст</button><span class="min" id="ttsNote"></span></div>
+  <div class="text hid" id="txt">Ciao! Mi chiamo Giulia, ho ventotto anni e sono di Bologna, ma adesso abito a Milano. Lavoro in una libreria in centro: comincio alle nove e finisco alle sei e mezza. Mi piace molto il mio lavoro perché amo i libri. Parlo italiano, inglese e un po' di francese. Adesso studio anche il russo, perché a luglio voglio andare a San Pietroburgo con un'amica. Il sabato mattina vado in piscina, la domenica dormo fino a tardi. Stasera non posso uscire: devo studiare i verbi russi. Che fatica!</div>
+  <p class="min">Учебный текст составлен для этого урока.</p>
+  <div id="tf"></div>
+  <div class="card" style="margin-top:18px"><h3>Ora tocca a te!</h3><p style="margin:0">Расскажи о себе так же, как Джулия: имя, возраст, откуда ты, где живешь и работаешь, какие языки знаешь, что делаешь в выходные и почему учишь итальянский.</p></div>
+</div></section>
+
+<section class="band" id="obiettivi"><div class="wrap">
+  <h2>I miei obiettivi</h2>
+  <p class="lead">Около 15 минут. Разговор о цели: от ответов зависит весь план до весны.</p>
+  <div class="form">
+    <label><span>Зачем тебе B1?</span><textarea id="g-why" rows="2" placeholder="Переезд, работа, учеба, для себя…"></textarea></label>
+    <div><span style="font-weight:700;display:block;margin-bottom:6px">Что значит «B1»</span><div class="radio" id="g-type"></div></div>
+    <label><span>Почему именно апрель? Это жесткий срок?</span><input type="text" id="g-when"></label>
+    <label><span>Сколько часов в неделю готова заниматься сама?</span><input type="text" id="g-hours" placeholder="например, 3–4"></label>
+  </div>
+  <div class="sub">Варианты плана</div>
+  <div class="plans" id="plans"></div>
+  <div class="sub">Мои слова – из моей жизни</div>
+  <p class="min" style="margin:0">Слова, которые ей нужны каждый день: работа, хобби, распорядок. Из них соберем ее словарь.</p>
+  <form class="row" id="wordForm"><input type="text" id="word" placeholder="la riunione – совещание" style="flex:1 1 240px"><button class="primary">Добавить</button></form>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section class="band res" id="risultati"><div class="wrap">
+  <h2>Risultati</h2>
+  <p style="opacity:.9;max-width:640px">Итог диагностики собирается сам по мере урока. Скопируй его себе в заметки или отправь студентке.</p>
+  <div class="bars" id="bars"></div>
+  <div class="row"><button class="primary" id="copy">Скопировать итог</button><button id="reset">Очистить урок</button><span id="msg" aria-live="polite"></span></div>
+  <pre id="summary"></pre>
+</div></section>
+
+<section class="band" id="percorso"><div class="wrap">
+  <h2>Il nostro percorso: что еще впереди</h2>
+  <p class="lead">Все, что осталось пройти до B1 к апрелю, по юнитам Nuovissimo Progetto italiano 1 и датам плана. Юниты 1–2 (presente, модальные, простые предлоги, время, приглашения) уже были в видеокурсе – их повторяем по ходу. Отмечай пройденное галочкой – счетчик над каждым уровнем покажет, сколько осталось.</p>
+  <div class="levels" id="levels"></div>
+</div></section>
+
+<section class="band" id="elenco" style="background:var(--soft)"><div class="wrap">
+  <h2>Tutto in un elenco: все темы до B1</h2>
+  <p class="lead">Сплошной список в порядке прохождения. В скобках – юнит Nuovissimo Progetto italiano 1 или пометка «сверх книги».</p>
+  <div class="row" style="margin:0 0 16px"><strong id="allCnt"></strong></div>
+  <div class="cols" id="all"></div>
+</div></section>
+</main>
+<footer>Lezione 1 · материалы для первой встречи · ответы сохраняются только в этом браузере</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='lezione1-v1';
+let S={marks:{},art:{},conj:{},tr:{},mc:{},tf:{},g:{},words:[],plan:null,student:'',date:''};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d)S={...S,...d}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};summary()};
+
+const SPEAK=[
+['Come ti chiami?','Как тебя зовут?','Mi chiamo…'],
+['Di dove sei?','Откуда ты?','Sono russa. Sono di Mosca.'],
+['Quanti anni hai?','Сколько тебе лет?','Ho … anni.'],
+['Cosa fai nella vita?','Чем занимаешься?','Sono… / Lavoro come…'],
+['Dove lavori? Dove studi?','Где работаешь или учишься?','Lavoro in un ufficio. Studio all\'università.'],
+['Dove abiti? Con chi?','Где ты живешь? С кем?','Abito a Mosca, con…'],
+['Che lingue parli?','На каких языках говоришь?','Parlo russo, inglese e un po\' di italiano.'],
+['Perché studi l\'italiano?','Зачем учишь итальянский?','Studio l\'italiano perché…'],
+['Cosa ti piace fare nel tempo libero?','Что любишь делать в свободное время?','Mi piace leggere… Mi piacciono i film…'],
+['Che ore sono adesso?','Который сейчас час?','Sono le… / È l\'una.'],
+['A che ora finisci di lavorare?','Во сколько заканчиваешь работать?','Finisco alle…'],
+['Cosa stai facendo in questo momento?','Что ты сейчас делаешь?','Sto parlando… Sto studiando…'],
+['Vieni con me al cinema sabato?','Пойдешь со мной в кино в субботу?','Sì, volentieri! / Mi dispiace, non posso, devo…'],
+['Cosa fai il fine settimana?','Что делаешь в выходные?','Il sabato vado… La domenica dormo…']];
+const MK=[['2','свободно'],['1','с помощью'],['0','не смогла']];
+$('#speak').innerHTML=SPEAK.map((q,i)=>`<div class="card"><div class="q">${q[0]}</div><div class="ru">${q[1]}</div>
+<button class="link" data-h="${i}">Подсказка</button><div class="hint" id="h${i}" hidden>${q[2]}</div>
+<div class="row mark" data-i="${i}">${MK.map(m=>`<button data-v="${m[0]}" class="${S.marks[i]===m[0]?'on':''}">${m[1]}</button>`).join('')}</div></div>`).join('');
+$('#speak').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.h!==undefined){const h=$('#h'+b.dataset.h);h.hidden=!h.hidden;return}
+ const r=b.closest('.mark');if(!r)return;const i=r.dataset.i;S.marks[i]=S.marks[i]===b.dataset.v?undefined:b.dataset.v;
+ r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',S.marks[i]===x.dataset.v));save()});
+
+const ARTS=[['studente','lo'],['amici','gli'],['acqua',"l'"],['libro','il'],['zaino','lo'],['ragazze','le'],['zii','gli'],['uomo',"l'"],['giorni','i'],['psicologo','lo']];
+const AO=['il','lo',"l'",'la','i','gli','le'];
+const drawArts=()=>{$('#arts').innerHTML=ARTS.map((a,i)=>`<div class="art"><div class="w">… ${a[0]}</div><div class="opts" data-i="${i}">${AO.map(o=>{const p=S.art[i];let c='';if(p!==undefined){if(o===a[1])c='right';else if(o===p)c='wrong'}return`<button class="${c}" data-o="${o}">${o}</button>`}).join('')}</div></div>`).join('')};
+drawArts();
+$('#arts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.parentNode.dataset.i;if(S.art[i]!==undefined)return;S.art[i]=b.dataset.o;drawArts();save()});
+
+const CONJ=[['capire','io','capisco'],['capire','loro','capiscono'],['venire','noi','veniamo'],['andare','voi','andate'],['fare','tu','fai'],['stare','loro','stanno'],['avere','lui','ha'],['essere','voi','siete'],['dovere','io','devo'],['volere','tu','vuoi'],['potere','noi','possiamo'],['dormire','lei','dorme']];
+$('#conj').innerHTML=CONJ.map((c,i)=>`<label><span>${c[1]} · </span><b>${c[0]}</b><input type="text" id="c${i}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.conj[i]||'')}"><div class="fix" id="f${i}"></div></label>`).join('');
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(new RegExp('^('+['io','tu','lui','lei','noi','voi','loro'].join('|')+') '),'');
+const checkConj=show=>CONJ.forEach((c,i)=>{const el=$('#c'+i),ok=norm(el.value)===c[2];el.classList.toggle('ok',ok&&!!el.value);el.classList.toggle('bad',!ok&&!!el.value);$('#f'+i).textContent=(!ok&&(el.value||show))?'→ '+c[2]:''});
+$('#conj').addEventListener('input',e=>{const i=e.target.id.slice(1);S.conj[i]=e.target.value;e.target.classList.remove('ok','bad');save()});
+$('#checkConj').onclick=()=>checkConj(false);$('#showConj').onclick=()=>checkConj(true);
+if(Object.keys(S.conj).length)checkConj(false);
+
+const TR=[['Я сейчас читаю книгу.','Sto leggendo un libro.'],['Не могу, я должна работать.','Non posso, devo lavorare.'],['Мне нравятся итальянские фильмы.','Mi piacciono i film italiani.'],['Мы не понимаем.','Non capiamo.'],['Откуда вы приехали?','Da dove venite?'],['Ты умеешь готовить?','Sai cucinare?']];
+$('#trans').innerHTML=TR.map((t,i)=>`<div class="card"><div class="q" style="font-size:19px">${t[0]}</div><button class="link" data-t="${i}">Ответ</button><div class="hint" id="t${i}" hidden>${t[1]}</div>
+<div class="row mark" data-tr="${i}">${MK.map(m=>`<button data-v="${m[0]}" class="${S.tr[i]===m[0]?'on':''}">${m[1]}</button>`).join('')}</div></div>`).join('');
+$('#trans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t!==undefined){const h=$('#t'+b.dataset.t);h.hidden=!h.hidden;return}
+ const r=b.closest('.mark');if(!r)return;const i=r.dataset.tr;S.tr[i]=S.tr[i]===b.dataset.v?undefined:b.dataset.v;
+ r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',S.tr[i]===x.dataset.v));save()});
+
+const MC=[
+['Stasera vado ___ cinema.',['al','a','in il'],0,'a + il = al. Слитные предлоги – одна из первых тем после курса.'],
+['Ieri io ___ una pizza.',['mangio','ho mangiato','sono mangiato'],1,'Passato prossimo: avere + participio.'],
+['Sabato Marco ___ al mare.',['ha andato','va andato','è andato'],2,'Глаголы движения берут essere: è andato, è andata.'],
+['A che ora ___ la mattina? (svegliarsi, tu)',['ti svegli','svegli','si sveglia'],0,'Возвратный глагол: mi sveglio, ti svegli, si sveglia…'],
+['Il libro è ___ tavolo.',['su il','sul','in'],1,'su + il = sul.'],
+['In centro ___ molti negozi.',["c'è",'ci sono','sono'],1,"c'è – с единственным числом, ci sono – с множественным."],
+['Torno ___ ufficio alle sei.',["dall'",'da','del'],0,"da + l' = dall'."],
+['Questa è ___ casa. (моя)',['mia','la mia','il mio'],1,'Притяжательные идут с артиклем: la mia casa, il mio libro.']];
+const drawMC=()=>{$('#mc').innerHTML=MC.map((m,i)=>{const p=S.mc[i];return`<div class="card mc"><div class="q" style="font-size:20px">${m[0]}</div><div class="opts" data-i="${i}">${m[1].map((o,j)=>{let c='';if(p!==undefined){if(j===m[2])c='right';else if(j===p)c='wrong'}return`<button class="${c}" data-j="${j}">${esc(o)}</button>`}).join('')}</div>${p!==undefined?`<div class="ex">${m[3]}</div>`:''}</div>`}).join('')};
+drawMC();
+$('#mc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.parentNode.dataset.i;if(S.mc[i]!==undefined)return;S.mc[i]=+b.dataset.j;drawMC();save()});
+
+const TF=[['Giulia ha 28 anni.',1],['Giulia abita a Bologna.',0],['Finisce di lavorare alle sei e mezza.',1],['Giulia parla spagnolo.',0],['Studia il russo perché vuole andare in Russia.',1],['Stasera Giulia va al cinema.',0]];
+const drawTF=()=>{$('#tf').innerHTML=TF.map((t,i)=>{const p=S.tf[i];const cls=v=>p===undefined?'':(v===t[1]?'right':(v===p?'wrong':''));return`<div class="tf"><div>${t[0]}</div><div class="opts" data-i="${i}" style="display:flex;gap:6px"><button class="${cls(1)}" data-v="1">vero</button><button class="${cls(0)}" data-v="0">falso</button></div></div>`}).join('')};
+drawTF();
+$('#tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.parentNode.dataset.i;if(S.tf[i]!==undefined)return;S.tf[i]=+b.dataset.v;drawTF();save()});
+$('#reveal').onclick=()=>{const t=$('#txt');t.classList.toggle('hid');$('#reveal').textContent=t.classList.contains('hid')?'Открыть текст':'Скрыть текст'};
+$('#listen').onclick=()=>{try{const ss=window.speechSynthesis;if(ss.speaking){ss.cancel();$('#listen').textContent='▶ Ascolta';return}
+ const u=new SpeechSynthesisUtterance($('#txt').textContent);u.lang='it-IT';u.rate=.85;const v=ss.getVoices().find(v=>v.lang&&v.lang.startsWith('it'));if(v)u.voice=v;
+ u.onend=()=>$('#listen').textContent='▶ Ascolta';ss.speak(u);$('#listen').textContent='■ Stop'}catch(e){$('#ttsNote').textContent='Озвучка недоступна в этом браузере – прочитай текст вслух сама.'}};
+
+const TYPES=['Экзамен (CILS / CELI / PLIDA)','Говорить свободно','Пока не знаю'];
+const drawType=()=>{$('#g-type').innerHTML=TYPES.map(t=>`<button class="${S.g.type===t?'on':''}">${t}</button>`).join('')};drawType();
+$('#g-type').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.g.type=S.g.type===b.textContent?'':b.textContent;drawType();save()});
+['why','when','hours'].forEach(k=>{const el=$('#g-'+k);el.value=S.g[k]||'';el.addEventListener('input',()=>{S.g[k]=el.value;save()})});
+
+const PLANS=[['Интенсив','2 занятия в неделю + 3–4 часа сама. К апрелю – крепкий A2 и выход на B1.'],['Спокойный темп','1 занятие в неделю + домашка. К апрелю уверенный A2, B1 – к лету или осени.'],['Под экзамен','Сдвигаем дату или с первого дня работаем на формат конкретного экзамена.']];
+const drawPlans=()=>{$('#plans').innerHTML=PLANS.map((p,i)=>`<button class="plan ${S.plan===i?'on':''}" data-i="${i}" aria-pressed="${S.plan===i}"><strong>${p[0]}</strong>${p[1]}</button>`).join('')};drawPlans();
+$('#plans').addEventListener('click',e=>{const b=e.target.closest('.plan');if(!b)return;const i=+b.dataset.i;S.plan=S.plan===i?null:i;drawPlans();save()});
+
+const drawChips=()=>{$('#chips').innerHTML=S.words.length?S.words.map((w,i)=>`<button class="chip" data-i="${i}" title="Удалить">${esc(w)} ×</button>`).join(''):'<span class="min">Пока пусто – добавь первые слова.</span>'};drawChips();
+$('#wordForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#word').value.trim();if(!v)return;S.words.push(v);$('#word').value='';drawChips();save()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.words.splice(+b.dataset.i,1);drawChips();save()});
+
+const LV=[
+['A1','Unità 3–4 · закрываем A1','1–28 декабря · 4 урока',{'Unità 3':['Слитные предлоги: al, nel, dal, sul…','Партитив: del, della, dei',"C'è / ci sono",'Притяжательные (1)','Месяцы, времена года, числа до 1 000 000','Описать квартиру, спросить расписание, письмо и имейл'],'Unità 4':['Participio passato: правильные и неправильные','Passato prossimo с avere и essere','Наречие ci','Наречия с passato prossimo: già, ancora, mai','Модальные глаголы в passato prossimo','Рассказать о выходных, назвать дату, заказать в баре'],'Возвратные – раньше книги (из юнита 9)':['Возвратные в presente: svegliarsi, alzarsi, vestirsi','Распорядок дня: la mia giornata','Возвратные в passato prossimo – с essere, вместе с юнитом 4','Возвратные с модальными: devo alzarmi / mi devo alzare']}],
+['A2','Unità 5–8 · уровень A2','12 января – 22 февраля · 6 уроков',{'Unità 5':['Futuro semplice и futuro composto','Periodo ipotetico 1-го типа','Поездка на поезде, прогноз погоды, праздники'],'Unità 6':['Притяжательные с именами родственников','Quello и bello','Volerci и metterci','Семья, ресторан, кухня'],'Unità 7':['Imperfetto','Trapassato prossimo','Imperfetto или passato prossimo','Воспоминания, кино, согласие и несогласие'],'Unità 8':['Прямые местоимения в passato prossimo и с модальными','Местоимение ne',"Ce l'ho, ce n'è",'Покупки, магазины и продукты']}],
+['B1','Unità 9–11 + сверх книги','23 февраля – 5 апреля · 6 уроков',{'Unità 9':['Взаимные глаголы: ci vediamo, si conoscono','Повторение возвратных','Безличная форма и безличные выражения','Одежда и покупки'],'Unità 10':['Косвенные местоимения, в том числе в passato prossimo','Mi piace / mi è piaciuto','Imperativo: tu, noi, voi, с местоимениями','Просьбы, советы, дорога, ТВ и пресса'],'Unità 11':['Condizionale semplice и composto','Futuro nel passato','Вежливые просьбы, желания, мнения, гипотезы'],'Сверх NPI1 – для B1':['Составные местоимения: glielo, me lo','Относительные: che, cui, il quale','Congiuntivo presente – знакомство','Сравнение: più… di, il più…']}],
+['✓','Закрепление','6–30 апреля · 4 урока',{'Навыки':['Монолог 2–3 минуты без опоры','Дискуссия: согласиться и возразить','Письмо и имейл 120–150 слов','Пробный тест B1 – 20 апреля']}]];
+S.done=S.done||{};if(S.doneV3!==1){S.done={};S.doneV3=1}
+const drawLv=()=>{$('#levels').innerHTML=LV.map((l,li)=>{let k=0,d=0;const body=Object.entries(l[3]).map(([g,items])=>`<li class="gr">${g}</li>`+items.map(t=>{const id=li+'-'+(k++);if(S.done[id])d++;return`<li><label><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}><span>${t}</span></label></li>`}).join('')).join('');
+ return`<article class="lvl"><header><span class="cnt">${d} / ${k}</span><div class="tag">${l[0]}</div><strong>${l[1]}</strong><div class="when">${l[2]}</div><div class="pbar"><i style="width:${k?d/k*100:0}%"></i></div></header><ul>${body}</ul></article>`}).join('')};
+drawLv();
+$('#levels').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)S.done[id]=1;else delete S.done[id];drawLv();save()});
+
+const ALL=[['Грамматика',[['Слитные предлоги: al, nel, dal, sul','3'],['Партитив: del, della, dei','3'],["C'è / ci sono",'3'],['Притяжательные','3'],['Возвратные глаголы в presente','из 9'],['Participio passato','4'],['Passato prossimo с avere и essere','4'],['Возвратные в passato prossimo','из 9'],['Наречие ci; già, ancora, mai','4'],['Модальные в passato prossimo; возвратные с модальными','4, 9'],['Futuro semplice и composto','5'],['Periodo ipotetico 1-го типа','5'],['Притяжательные с родственниками','6'],['Quello и bello','6'],['Volerci и metterci','6'],['Imperfetto','7'],['Trapassato prossimo','7'],['Imperfetto или passato prossimo','7'],['Прямые местоимения в сложных временах','8'],['Местоимение ne','8'],["Ce l'ho, ce n'è",'8'],['Взаимные глаголы','9'],['Безличная форма','9'],['Косвенные местоимения','10'],['Mi piace / mi è piaciuto','10'],['Imperativo с местоимениями','10'],['Condizionale semplice и composto','11'],['Futuro nel passato','11'],['Сравнение: più… di, il più…','сверх книги'],['Составные местоимения: glielo, me lo','сверх книги'],['Относительные: che, cui','сверх книги'],['Congiuntivo presente – знакомство','сверх книги']]],
+['Темы и лексика',[['Дом и квартира','3'],['Расписание, месяцы, числа до миллиона','3'],['Письмо и имейл','3'],['Распорядок дня','из 9'],['Выходные, даты, заказ в баре','4'],['Поезд, погода, праздники','5'],['Семья, ресторан, кухня','6'],['Воспоминания, кино, согласие и несогласие','7'],['Покупки, магазины, продукты','8'],['Одежда: цвет, размер, цена, оплата','9'],['Просьбы и советы, дорога, ТВ и пресса','10'],['Вежливые просьбы, желания, мнения, гипотезы','11']]],
+['Навыки к апрелю',[['Монолог 2–3 минуты без опоры',''],['Дискуссия: согласиться и возразить',''],['Письмо и имейл 120–150 слов',''],['Пробный тест B1','']]]];
+S.all=S.all||{};
+const drawAll=()=>{let n=0,d=0;$('#all').innerHTML=ALL.map(([g,items],gi)=>`<article class="lvl"><header><strong>${g}</strong></header><ol>${items.map((it,ii)=>{const id=gi+'-'+ii;n++;if(S.all[id])d++;return`<li><label><input type="checkbox" data-a="${id}" ${S.all[id]?'checked':''}><span>${it[0]}${it[1]?` <span class="u">(${it[1]})</span>`:''}</span></label></li>`}).join('')}</ol></article>`).join('');$('#allCnt').textContent=`Пройдено ${d} из ${n}`};
+drawAll();
+$('#all').addEventListener('change',e=>{const id=e.target.dataset.a;if(!id)return;if(e.target.checked)S.all[id]=1;else delete S.all[id];drawAll();save()});
+
+const st=$('#student'),dt=$('#date');st.value=S.student;dt.value=S.date||new Date().toLocaleDateString('ru-RU');
+st.oninput=()=>{S.student=st.value;save()};dt.oninput=()=>{S.date=dt.value;save()};
+
+function score(obj,n,fn){const k=Object.keys(obj).filter(i=>obj[i]!==undefined&&obj[i]!==null);return[k.filter(i=>fn(i)).length,k.length,n]}
+function summary(){
+ const sp=Object.values(S.marks).filter(Boolean),spS=sp.reduce((a,v)=>a+(+v),0);
+ const tr=Object.values(S.tr).filter(Boolean),trS=tr.reduce((a,v)=>a+(+v),0);
+ const art=score(S.art,ARTS.length,i=>S.art[i]===ARTS[i][1]);
+ const cj=[CONJ.filter((c,i)=>norm(S.conj[i]||'')===c[2]).length,Object.values(S.conj).filter(v=>v&&v.trim()).length,CONJ.length];
+ const mc=score(S.mc,MC.length,i=>S.mc[i]===MC[i][2]);
+ const tf=score(S.tf,TF.length,i=>S.tf[i]===TF[i][1]);
+ const rows=[['Разговор',spS,sp.length*2,`${sp.length} из ${SPEAK.length} вопросов`],['Артикли',art[0],art[1],`${art[0]} из ${art[1]}`],['Спряжения',cj[0],CONJ.length,`${cj[0]} из ${CONJ.length}`],['Устный перевод',trS,tr.length*2,`${tr.length} из ${TR.length}`],['Сверх курса',mc[0],mc[1],`${mc[0]} из ${mc[1]}`],['Аудирование',tf[0],tf[1],`${tf[0]} из ${tf[1]}`]];
+ $('#bars').innerHTML=rows.map(r=>{const p=r[2]?Math.round(r[1]/r[2]*100):0;return`<div class="bar"><div>${r[0]}<br><span style="opacity:.7;font-size:13px">${r[3]}</span></div><div class="track"><div class="fill" style="width:${p}%"></div></div><div class="n">${r[2]?p+'%':'–'}</div></div>`}).join('');
+ const weak=MC.filter((m,i)=>S.mc[i]!==undefined&&S.mc[i]!==m[2]).map(m=>'• '+m[3].split('.')[0]);
+ const lines=[`Первый урок${S.student?' – '+S.student:''}, ${S.date||dt.value}`,'',...rows.map(r=>`${r[0]}: ${r[2]?Math.round(r[1]/r[2]*100)+'%':'не проверяли'} (${r[3]})`)];
+ if(weak.length)lines.push('','Начать с:',...weak);
+ const g=S.g;lines.push('','Цель:',`Зачем B1: ${g.why||'–'}`,`Формат: ${g.type||'–'}`,`Срок: ${g.when||'–'}`,`Самостоятельно в неделю: ${g.hours||'–'}`,`План: ${S.plan!=null?PLANS[S.plan][0]:'не выбран'}`);
+ if(S.words.length)lines.push('','Ее слова: '+S.words.join(', '));
+ $('#summary').textContent=lines.join('\n');
+}
+summary();
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#summary').textContent);$('#msg').textContent='Скопировано'}catch(e){$('#msg').textContent='Не получилось – выдели текст ниже и скопируй вручную'}};
+let armed=false;$('#reset').onclick=()=>{if(!armed){armed=true;$('#reset').textContent='Точно очистить? Нажми еще раз';setTimeout(()=>{armed=false;$('#reset').textContent='Очистить урок'},4000);return}
+ try{localStorage.removeItem(KEY)}catch(e){};location.reload()};
+}
+</script>
+</body>
+</html>
